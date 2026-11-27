@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Artist Portfolio</title>
+  <meta name="description" content="Portfolio of paintings, prints and drawings by Your Name.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#work" id="site-name">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="work" aria-labelledby="work-h">
+      <h1 id="work-h" class="tagline"></h1>
+      <div class="filters" id="filters" role="group" aria-label="Filter works by category"></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="about" class="text-block" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>Write two or three sentences about your practice: what you make, what materials you use, and what you’re interested in.</p>
+      <p>Add a line about where you’ve studied or exhibited, if relevant.</p>
+    </section>
+
+    <section id="contact" class="text-block" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>For commissions, sales and exhibitions, email <a href="mailto:you@example.com">you@example.com</a>.</p>
+      <p><a href="https://instagram.com/yourhandle">Instagram</a></p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Your Name</footer>
+
+  <dialog id="lightbox" aria-label="Artwork viewer">
+    <button class="close" id="lb-close" aria-label="Close">Close</button>
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <p id="lb-cap"></p>
+      <div>
+        <button id="lb-prev" aria-label="Previous work">Previous</button>
+        <button id="lb-next" aria-label="Next work">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="works.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
