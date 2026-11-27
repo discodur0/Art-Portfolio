@@ -7,7 +7,7 @@ let visible = [];
 let current = 0;
 
 // Site details
-document.title = SITE.name;
+document.title = SITE.tabTitle || SITE.name;
 document.getElementById("site-name").textContent = SITE.name;
 document.getElementById("owner").textContent = SITE.name;
 document.getElementById("year").textContent = new Date().getFullYear();

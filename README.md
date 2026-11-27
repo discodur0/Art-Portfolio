@@ -3,7 +3,7 @@
 A minimal, no-build portfolio for GitHub Pages: a three-column grid of square crops, a full-screen viewer with keyboard arrows, and a Work dropdown with a page per medium, plus Bio and Contact pages.
 
 ## Edit your content
-- **Name and social links (Bluesky, Instagram, GitHub):** `SITE` at the top of `works.js`
+- **Name, browser tab text and social links (Bluesky, Instagram, GitHub):** `SITE` at the top of `works.js`
 - **Mediums (Work dropdown):** each folder inside `work/` is a page, e.g. `work/paintings/`, `work/drawings/`, `work/prints/`. To add one, create a folder, drop your images in it, and add a matching entry under `GALLERIES` in `works.js` (the key must equal the folder name). The order in `works.js` is the dropdown order. "All work" shows every medium together.
 - **Artworks:** inside a medium, add a line per image with `file`, `title`, `year` and `medium`. GitHub Pages can’t list a folder’s contents, so each image has to be listed in `works.js`. Images are cropped to squares in the grid and shown in full in the viewer.
 - **Pages:** each `<section class="view" data-title="...">` in `index.html` is a page, and its title becomes a link in the header and footer. To add a page (for example CV or Shop), copy a section, give it a new `id` and `data-title`, and it appears in the menus automatically.
