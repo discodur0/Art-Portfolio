@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jimi Bordeaux - Art Portfolio</title>
+  <meta name="description" content="Artist portfolio of Jimi Bordeaux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="#work" id="site-name">Your Name</a>
+    <nav class="site-nav" aria-label="Main"></nav>
+  </header>
+
+  <main>
+    <section id="work" class="view" data-title="Works">
+      <h1 class="sr">Work</h1>
+      <div class="grid" id="gallery"></div>
+    </section>
+
+    <section id="bio" class="view" data-title="About Me" hidden>
+      <h1 class="sr">Bio</h1>
+      <p>Write two or three sentences about your practice: what you make, the materials you use, and what you’re interested in.</p>
+      <p>Add a line about where you’ve studied or exhibited, if relevant.</p>
+    </section>
+
+    <section id="contact" class="view" data-title="Contact" hidden>
+      <h1 class="sr">Contact</h1>
+      <p>For commissions, sales and inquiries, email <a href="mailto:jimi_bordeaux@yahoo.com">jimi_bordeaux@yahoo.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="site-nav" aria-label="Footer"></nav>
+    <div class="social">
+      <a id="bs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a>
+      <a id="ig" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+      <a id="gh" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+    </div>
+    <p class="copy"><span id="owner">Your Name</span>	<span id="year"></span></p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Artwork viewer">
+    <button class="close" id="lb-close">Close</button>
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <p id="lb-cap"></p>
+      <div><button id="lb-prev">Previous</button><button id="lb-next">Next</button></div>
+    </div>
+  </dialog>
+
+  <script src="works.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
