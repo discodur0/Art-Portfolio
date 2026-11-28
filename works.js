@@ -23,8 +23,7 @@ const GALLERIES = {
   digital: {
     title: "Digital",
     works: [
-      { file: "greater.png", title: "Greater Lemon Pledge", year: 2019, medium: "Adobe Illustrator, 1706 x 2063 px" },
-	  { file: "greater.png", title: "Greater Lemon Pledge", year: 2019, medium: "Adobe Illustrator, 1706 x 2063 px" },
+	  { file: "greater2.png", title: "Greater Lemon Pledge", year: 2019, medium: "Adobe Illustrator, 1706 x 2063 px" },
       { file: "hulk1.jpg", title: "Hulk Smash!", year: 2019, medium: "Paint Tool SAI, 576 x 576 px" },
 	  { file: "kingsandkastles.png", title: "Kings And Kastles", year: 2020, medium: "Procreate/Illustrator, 3000 x 3000 px" },
 	  { file: "arisu.png", title: "Arisu the Ringside Announcer", year: 2021, medium: "Procreate, 2089 x 2400 px" },
