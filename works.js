@@ -2,9 +2,9 @@
 const SITE = {
   name: "Jimi Bordeaux",                      
   tabTitle: "Jimi Bordeaux - Art Portfolio",
-  bluesky: "https://bsky.app/profile/yourhandle.bsky.social",
-  instagram: "https://instagram.com/yourhandle",
-  github: "https://github.com/yourusername",
+  bluesky: "https://bsky.app/profile/discoduro.bsky.social",
+  instagram: "https://instagram.com/jimi_bordeaux",
+  github: "https://github.com/discodur0",
 };
 
 

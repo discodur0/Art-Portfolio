@@ -54,3 +54,10 @@ dialog button:hover { opacity: .6; }
 
 dialog { cursor: zoom-out; }
 dialog img { cursor: default; }
+
+/* Bio: photo on the left, text on the right; stacks on small screens */
+#bio.view { max-width: none; }
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; align-items: start; }
+.bio img { display: block; width: 100%; height: auto; }
+.bio-text p:first-child { margin-top: 0; }
+@media (max-width: 40rem) { .bio { grid-template-columns: 1fr; } .bio img { max-width: 20rem; } }
