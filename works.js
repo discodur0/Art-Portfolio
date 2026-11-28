@@ -32,7 +32,7 @@ const GALLERIES = {
 	  { file: "myson.png", title: "Myson", year: 2021, medium: "Procreate, 2000 x 2000 px" },
 	  { file: "rekkiboy.png", title: "Rekki Boy", year: 2021, medium: "Procreate, 2000 x 2000 px" },
 	  { file: "tigermask.png", title: "Tiger Mask", year: 2023, medium: "Procreate, 3000 x 3000 px" },
-	  { file: "venom.jpg", title: "El Archno takes on El Venemoide", year: 2023, medium: "Clip Studio Paint, 2160 x 2160 px" },
+	  { file: "venom.png", title: "El Archno takes on El Venemoide", year: 2023, medium: "Clip Studio Paint, 2160 x 2160 px" },
 	  { file: "ratproblem.png", title: "Rat Problem", year: 2025, medium: "Procreate, 900 x 900 px" },
     ],
   },
