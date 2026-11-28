@@ -45,7 +45,7 @@ const GALLERIES = {
 	  { file: "mariya.png", title: "Mariya Takeuchi- Sweetest Feeling", year: 2021, medium: "Aseprite, 110 x 110 px"},
 	  { file: "kelda1.gif", title: "Kelda", year: 2021, medium: "Aseprite, 128 x 128 px"},
 	  { file: "talkingheads.gif", title: "Screenshot of Game Grumps- Joint Justice", year: 2021, medium: "Aseprite, 320 x 176 px"},
-	  { file: "ageofashes.png", title: "Pathefinder: Age of Ashes 1", year: 2021, medium: "Aseprite, 160 x 144 px"},
+	  { file: "ageofashes.png", title: "Pathfinder: Age of Ashes 1", year: 2021, medium: "Aseprite, 160 x 144 px"},
 	  { file: "machop.png", title: "Machop for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px"},
 	  { file: "machamp.png", title: "Machamp for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px" },
 	  { file: "electrode.png", title: "Electrode for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px" },
