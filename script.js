@@ -98,3 +98,33 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+
+// Contact form (sent through Web3Forms, which emails the message to you)
+const form = document.getElementById("contact-form");
+const statusEl = document.getElementById("form-status");
+document.getElementById("access-key").value = SITE.formKey;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!SITE.formKey || SITE.formKey.startsWith("YOUR_")) {
+    statusEl.textContent = "The contact form isn’t set up yet. Add your access key in works.js.";
+    return;
+  }
+  const btn = form.querySelector(".submit");
+  btn.disabled = true;
+  statusEl.textContent = "Sending…";
+  try {
+    const res = await fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    form.reset();
+    statusEl.textContent = "Thank you! Your message has been sent.";
+  } catch (err) {
+    statusEl.textContent = `Sorry, that didn’t send. Please try again or email ${SITE.email}.`;
+  } finally {
+    btn.disabled = false;
+  }
+});

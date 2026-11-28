@@ -33,7 +33,7 @@
     <section id="bio" class="view" data-title="Bio" hidden>
       <h1 class="sr">Bio</h1>
       <div class="bio">
-        <img src="images/bio.svg" alt="Portrait of Jimi">
+        <img src="images/bio.png" alt="Portrait of Jimi">
         <div class="bio-text">
           <p>Jimi Bordeaux is a practiced artist in painting, sculpting, drawing, and the digital arts. He enjoys learning about new artists, listening to a variety of music, watching shows, and playing video games. Many of his artistic influences were born from these interests.</p>
           <p>Jimi went to college at Irvine Valley College and California State University where he would get his Bachelor's in Studio Art. He resides in Irvine, CA, where he still creates art to this day...</p>
@@ -43,7 +43,26 @@
 
     <section id="contact" class="view" data-title="Contact" hidden>
       <h1 class="sr">Contact</h1>
-      <p>For commissions, sales and exhibitions, email <a href="mailto:jimi_bordeaux@yahoo.com">jimi_bordeaux@yahoo.com</a>.</p>
+      <div class="contact">
+        <img src="images/contact.svg" alt="">
+        <div>
+          <h2>Get in Touch</h2>
+          <p>Questions, commissions, purchases or inquiries? Send a message and I’ll get back to you by email.</p>
+          <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" id="access-key">
+            <input type="hidden" name="subject" value="New message from my portfolio">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="row">
+              <div class="field"><label for="first">First name *</label><input id="first" name="first_name" placeholder="First name" autocomplete="given-name" required></div>
+              <div class="field"><label for="last">Last name *</label><input id="last" name="last_name" placeholder="Last name" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <div class="field"><label for="message">Message *</label><textarea id="message" name="message" placeholder="Type your message here…" required></textarea></div>
+            <button type="submit" class="submit">Submit</button>
+            <p class="status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
