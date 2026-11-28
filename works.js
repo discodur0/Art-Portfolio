@@ -2,7 +2,7 @@ const SITE = {
   name: "Jimi Bordeaux",                       // shown in the header and footer
   tabTitle: "Jimi Bordeaux | Art Portfolio", // shown on the browser tab (leave "" to use name)
   email: "jimi_bordeaux@yahoo.com",                // only shown if the form fails to send
-  formKey: "YOUR_WEB3FORMS_ACCESS_KEY",    // free key from web3forms.com (see README)
+  formKey: "65fb246f-e3e2-4030-aa46-d249327e328e",    // free key from web3forms.com (see README)
   bluesky: "https://bsky.app/profile/discoduro.bsky.social",
   instagram: "https://instagram.com/jimi_bordeaux",
   github: "https://github.com/discodur0",
