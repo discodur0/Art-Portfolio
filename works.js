@@ -41,12 +41,12 @@ const GALLERIES = {
     title: "Pixel Art",
     works: [
       { file: "7up.png", title: "7-UP", year: 2019, medium: "MS Paint, 48 x 48 px"},
-	  { file: "selfie.png", title: "Metal Slug Self-Portrait", year: 2020, medium: "Aseprite, 128 x 160 px"},
 	  { file: "nas2.png", title: "Legend of Zelda I-5", year: 2021, medium: "Aseprite, 276 x 176 px"},
 	  { file: "mariya.png", title: "Mariya Takeuchi- Sweetest Feeling", year: 2021, medium: "Aseprite, 110 x 110 px"},
 	  { file: "kelda2.gif", title: "Kelda", year: 2021, medium: "Aseprite, 128 x 128 px"},
 	  { file: "talkingheads.gif", title: "Screenshot of Game Grumps- Joint Justice", year: 2021, medium: "Aseprite, 320 x 176 px"},
 	  { file: "ageofashes2.png", title: "Pathfinder: Age of Ashes 1", year: 2021, medium: "Aseprite, 160 x 144 px"},
+	  { file: "abom.png", title: "Abomination", year: 2023, medium: "Aseprite, 103 x 104 px"},
 	  { file: "machop1.png", title: "Machop for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px"},
 	  { file: "machamp1.png", title: "Machamp for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px" },
 	  { file: "electrode1.png", title: "Electrode for TCGND+", year: 2024, medium: "Aseprite, 64 x 48 px" },
