@@ -46,13 +46,14 @@ document.addEventListener("keydown", e => {
 // Gallery
 function renderGallery(slug) {
   const slugs = slug === "all" ? Object.keys(GALLERIES) : [slug];
-  visible = slugs.flatMap(s => GALLERIES[s].works.map(w => ({ ...w, src: `work/${s}/${w.file}` })));
+  visible = slugs.flatMap(s => GALLERIES[s].works.map(w => ({ ...w, src: `work/${encodeURIComponent(s)}/${encodeURIComponent(w.file)}` })));
   gallery.innerHTML = "";
   visible.forEach((w, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `View ${w.title}`);
     b.innerHTML = `<img src="${w.src}" alt="${w.title}" loading="lazy">`;
+    b.firstChild.onerror = () => console.warn("Image failed to load:", w.src);
     b.onclick = () => { show(i); box.showModal(); };
     gallery.appendChild(b);
   });

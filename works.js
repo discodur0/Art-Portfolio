@@ -1,4 +1,3 @@
-// Edit this file to manage your site.
 const SITE = {
   name: "Jimi Bordeaux",                      
   tabTitle: "Jimi Bordeaux - Art Portfolio",
@@ -18,7 +17,7 @@ const GALLERIES = {
 	  { file: "lastmeal.jpg", title: "The Last Meal.", year: 2018, medium: "Photograph, (8) 8 x 10 in" },
 	  { file: "wizard.jpg", title: "Wizard of Oz", year: 2018, medium: "Charcoal on paper, 12 x 18 in" },
 	  { file: "drowning.jpg", title: "Drowning Girl with Cheetoes.", year: 2018, medium: " Mixed Media- Acrylic, Ink, Cheeto Dust, 12 x 12 in" },
-	  { file: "Godzilla.jpg", title: "GO.JI.RA.", year: 2019, medium: "Copic on panel, 12 x 12 in" },
+	  { file: "godzilla.jpg", title: "GO.JI.RA.", year: 2019, medium: "Copic on panel, 12 x 12 in" },
     ],
   },
   digital: {
@@ -33,7 +32,7 @@ const GALLERIES = {
 	  { file: "myson.png", title: "Myson", year: 2021, medium: "Procreate, 2000 x 2000 px" },
 	  { file: "rekkiboy.png", title: "Rekki Boy", year: 2021, medium: "Procreate, 2000 x 2000 px" },
 	  { file: "tigermask.png", title: "Tiger Mask", year: 2023, medium: "Procreate, 3000 x 3000 px" },
-	  { file: "Venom.jpg", title: "El Archno takes on El Venemoide", year: 2023, medium: "Clip Studio Paint, 2160 x 2160 px" },
+	  { file: "venom.jpg", title: "El Archno takes on El Venemoide", year: 2023, medium: "Clip Studio Paint, 2160 x 2160 px" },
 	  { file: "ratproblem.png", title: "Rat Problem", year: 2025, medium: "Procreate, 900 x 900 px" },
     ],
   },
@@ -42,7 +41,7 @@ const GALLERIES = {
     works: [
       { file: "7up.png", title: "7-UP", year: 2019, medium: "MS Paint, 48 x 48 px"},
 	  { file: "selfie.png", title: "Metal Slug Self-Portrait", year: 2020, medium: "Aseprite, 128 x 160 px"},
-	  { file: "NAS2.png", title: "Legend of Zelda I-5", year: 2021, medium: "Aseprite, 276 x 176 px"},
+	  { file: "nas2.png", title: "Legend of Zelda I-5", year: 2021, medium: "Aseprite, 276 x 176 px"},
 	  { file: "mariya.png", title: "Mariya Takeuchi- Sweetest Feeling", year: 2021, medium: "Aseprite, 110 x 110 px"},
 	  { file: "kelda1.gif", title: "Kelda", year: 2021, medium: "Aseprite, 128 x 128 px"},
 	  { file: "talkingheads.gif", title: "Screenshot of Game Grumps- Joint Justice", year: 2021, medium: "Aseprite, 320 x 176 px"},
