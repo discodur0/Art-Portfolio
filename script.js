@@ -60,36 +60,99 @@ function renderGallery(slug) {
   document.querySelector("#work h1").textContent = slug === "all" ? "Work" : GALLERIES[slug].title;
 }
 
-function show(i) {
-  current = (i + visible.length) % visible.length;
+// Viewer: three slides (previous, current, next) in a track that follows your finger
+const track = box.querySelector(".track");
+const DUR = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+let animating = false;
+const mod = n => (n + visible.length) % visible.length;
+
+function fill(slide, i) {
+  const w = visible[mod(i)];
+  slide.firstElementChild.src = w.src;
+  slide.firstElementChild.alt = w.title;
+}
+function caption() {
   const w = visible[current];
-  document.getElementById("lb-img").src = w.src;
-  document.getElementById("lb-img").alt = w.title;
   document.getElementById("lb-cap").textContent = `${w.title}, ${w.year}. ${w.medium}`;
 }
+function show(i) {
+  current = mod(i);
+  const [prev, cur, next] = track.children;
+  fill(prev, current - 1); fill(cur, current); fill(next, current + 1);
+  track.style.transition = "none";
+  track.style.transform = "translateX(-100%)";
+  caption();
+}
+function settle(percent) {
+  track.getBoundingClientRect(); // lock in the current position before animating
+  track.style.transition = DUR ? `transform ${DUR}ms ease-out` : "none";
+  track.style.transform = `translateX(${percent}%)`;
+}
+function go(dir) {
+  if (animating || visible.length < 2) return;
+  animating = true;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    track.removeEventListener("transitionend", finish);
+    current = mod(current + dir);
+    // Rotate the slides so the image on screen never reloads (no flicker)
+    if (dir > 0) { track.appendChild(track.firstElementChild); fill(track.lastElementChild, current + 1); }
+    else { track.insertBefore(track.lastElementChild, track.firstElementChild); fill(track.firstElementChild, current - 1); }
+    track.style.transition = "none";
+    track.style.transform = "translateX(-100%)";
+    caption();
+    animating = false;
+  };
+  track.addEventListener("transitionend", finish);
+  settle(dir > 0 ? -200 : 0);
+  if (DUR) setTimeout(finish, DUR + 80); else finish();
+}
+
 document.getElementById("lb-close").onclick = () => box.close();
-document.getElementById("lb-prev").onclick = () => show(current - 1);
-document.getElementById("lb-next").onclick = () => show(current + 1);
+document.getElementById("lb-prev").onclick = () => go(-1);
+document.getElementById("lb-next").onclick = () => go(1);
 // Click anywhere outside the image, caption and buttons to close
 box.addEventListener("click", e => {
   if (!e.target.closest("img, button, #lb-cap")) box.close();
 });
 box.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") show(current - 1);
-  if (e.key === "ArrowRight") show(current + 1);
+  if (e.key === "ArrowLeft") go(-1);
+  if (e.key === "ArrowRight") go(1);
 });
 
-// Swipe left/right in the viewer (touch devices)
-let touchX = 0, touchY = 0;
+// Drag to move between works (touch devices)
+let startX = 0, startY = 0, startT = 0, dragX = 0, mode = null;
 box.addEventListener("touchstart", e => {
-  touchX = e.changedTouches[0].clientX;
-  touchY = e.changedTouches[0].clientY;
+  if (animating || visible.length < 2 || e.touches.length > 1) { mode = "ignore"; return; }
+  startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  startT = Date.now(); dragX = 0; mode = null;
 }, { passive: true });
-box.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - touchX;
-  const dy = e.changedTouches[0].clientY - touchY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+box.addEventListener("touchmove", e => {
+  if (mode === "ignore") return;
+  dragX = e.touches[0].clientX - startX;
+  const dy = e.touches[0].clientY - startY;
+  if (!mode && (Math.abs(dragX) > 8 || Math.abs(dy) > 8)) mode = Math.abs(dragX) > Math.abs(dy) ? "drag" : "ignore";
+  if (mode === "drag") {
+    track.style.transition = "none";
+    track.style.transform = `translateX(calc(-100% + ${dragX}px))`;
+  }
 }, { passive: true });
+function release() {
+  if (mode !== "drag") { mode = null; return; }
+  mode = null;
+  const fast = Math.abs(dragX) / Math.max(Date.now() - startT, 1) > 0.4;
+  if (Math.abs(dragX) > box.clientWidth * 0.2 || (fast && Math.abs(dragX) > 30)) {
+    go(dragX < 0 ? 1 : -1);
+  } else {
+    animating = true;            // snap back to the current work
+    settle(-100);
+    setTimeout(() => { animating = false; }, DUR);
+  }
+}
+box.addEventListener("touchend", release);
+box.addEventListener("touchcancel", release);
 
 // Page switching by hash: #work, #work/paintings, #bio, #contact
 function route() {
