@@ -129,11 +129,18 @@ box.addEventListener("keydown", e => {
 const stage = box.querySelector(".stage");
 const MAX_ZOOM = 4;
 let zoom = 1, panX = 0, panY = 0;
-let mode = null, startX = 0, startY = 0, startT = 0, dragX = 0;
+let mode = null, startX = 0, startY = 0, startT = 0, dragX = 0, dragY = 0;
 let pinch = null, panStart = null, lastTap = 0;
 const zoomImg = () => track.children[1].firstElementChild;
 const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+
+function resetStage() {
+  stage.style.transition = "none";
+  stage.style.transform = "";
+  stage.style.opacity = "";
+}
+box.addEventListener("close", resetStage);
 
 function applyZoom(animate) {
   const img = zoomImg();
@@ -165,7 +172,7 @@ function zoomAt(z, px, py) {
 box.addEventListener("touchstart", e => {
   if (e.target.closest("button") || animating || e.touches.length > 2) { mode = "ignore"; return; }
   if (e.touches.length === 2) {
-    if (mode === "drag") { track.style.transition = "none"; track.style.transform = "translateX(-100%)"; }
+    if (mode === "drag" || mode === "dismiss") { track.style.transition = "none"; track.style.transform = "translateX(-100%)"; resetStage(); }
     const r = zoomImg().getBoundingClientRect(), c = mid(e.touches);
     pinch = { d: dist(e.touches), z: zoom, px: panX, py: panY, cx: c.x, cy: c.y,
               ox: r.left + r.width / 2 - panX, oy: r.top + r.height / 2 - panY };
@@ -196,13 +203,18 @@ box.addEventListener("touchmove", e => {
     applyZoom(false);
     return;
   }
-  dragX = dx;                                       // not zoomed: drag between works
+  dragX = dx; dragY = dy;                           // not zoomed: sideways = next/previous, vertical = close
   if (!mode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-    mode = Math.abs(dx) > Math.abs(dy) && visible.length > 1 ? "drag" : "ignore";
+    if (Math.abs(dy) > Math.abs(dx)) mode = "dismiss";
+    else mode = visible.length > 1 ? "drag" : "ignore";
   }
   if (mode === "drag") {
     track.style.transition = "none";
     track.style.transform = `translateX(calc(-100% + ${dx}px))`;
+  } else if (mode === "dismiss") {
+    stage.style.transition = "none";
+    stage.style.transform = `translateY(${dy}px)`;
+    stage.style.opacity = 1 - Math.min(Math.abs(dy) / (box.clientHeight * 0.6), 0.7);
   }
 }, { passive: true });
 
@@ -221,6 +233,19 @@ function endTouch(e) {
       animating = true;                             // snap back to the current work
       settle(-100);
       setTimeout(() => { animating = false; }, DUR);
+    }
+  } else if (was === "dismiss") {
+    const fast = Math.abs(dragY) / Math.max(Date.now() - startT, 1) > 0.5;
+    if (Math.abs(dragY) > box.clientHeight * 0.2 || (fast && Math.abs(dragY) > 40)) {
+      animating = true;                             // slide off screen, then close
+      stage.style.transition = DUR ? `transform ${DUR}ms ease-in, opacity ${DUR}ms ease-in` : "none";
+      stage.style.transform = `translateY(${dragY < 0 ? -box.clientHeight : box.clientHeight}px)`;
+      stage.style.opacity = 0;
+      setTimeout(() => { box.close(); animating = false; }, DUR);
+    } else {                                        // not far enough: spring back
+      stage.style.transition = "transform .2s ease-out, opacity .2s ease-out";
+      stage.style.transform = "";
+      stage.style.opacity = "";
     }
   } else if (was === null && e.type === "touchend" && e.target.closest("img")) {
     const now = Date.now();                         // double-tap toggles zoom
