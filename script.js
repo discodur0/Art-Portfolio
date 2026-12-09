@@ -82,6 +82,7 @@ function show(i) {
   track.style.transition = "none";
   track.style.transform = "translateX(-100%)";
   caption();
+  resetZoom();
 }
 function settle(percent) {
   track.getBoundingClientRect(); // lock in the current position before animating
@@ -90,6 +91,7 @@ function settle(percent) {
 }
 function go(dir) {
   if (animating || visible.length < 2) return;
+  if (zoom !== 1) resetZoom();
   animating = true;
   let finished = false;
   const finish = () => {
@@ -103,6 +105,7 @@ function go(dir) {
     track.style.transition = "none";
     track.style.transform = "translateX(-100%)";
     caption();
+    resetZoom();
     animating = false;
   };
   track.addEventListener("transitionend", finish);
@@ -122,37 +125,114 @@ box.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") go(1);
 });
 
-// Drag to move between works (touch devices)
-let startX = 0, startY = 0, startT = 0, dragX = 0, mode = null;
+// Touch gestures: drag to change work, pinch or double-tap to zoom, drag to pan while zoomed
+const stage = box.querySelector(".stage");
+const MAX_ZOOM = 4;
+let zoom = 1, panX = 0, panY = 0;
+let mode = null, startX = 0, startY = 0, startT = 0, dragX = 0;
+let pinch = null, panStart = null, lastTap = 0;
+const zoomImg = () => track.children[1].firstElementChild;
+const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+
+function applyZoom(animate) {
+  const img = zoomImg();
+  img.style.transition = animate ? "transform .2s ease-out" : "none";
+  img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+}
+function resetZoom() {
+  zoom = 1; panX = panY = 0;
+  track.querySelectorAll("img").forEach(i => { i.style.transition = "none"; i.style.transform = ""; });
+}
+function clampPan() {
+  const img = zoomImg();
+  const limX = Math.max(0, (img.offsetWidth * zoom - stage.clientWidth) / 2);
+  const limY = Math.max(0, (img.offsetHeight * zoom - stage.clientHeight) / 2);
+  panX = Math.min(limX, Math.max(-limX, panX));
+  panY = Math.min(limY, Math.max(-limY, panY));
+}
+// Zoom to z, keeping the screen point (px, py) fixed
+function zoomAt(z, px, py) {
+  const r = zoomImg().getBoundingClientRect();
+  const ox = r.left + r.width / 2 - panX, oy = r.top + r.height / 2 - panY;
+  panX = px - ox - z * (px - ox - panX) / zoom;
+  panY = py - oy - z * (py - oy - panY) / zoom;
+  zoom = z;
+  clampPan();
+  applyZoom(true);
+}
+
 box.addEventListener("touchstart", e => {
-  if (animating || visible.length < 2 || e.touches.length > 1) { mode = "ignore"; return; }
+  if (e.target.closest("button") || animating || e.touches.length > 2) { mode = "ignore"; return; }
+  if (e.touches.length === 2) {
+    if (mode === "drag") { track.style.transition = "none"; track.style.transform = "translateX(-100%)"; }
+    const r = zoomImg().getBoundingClientRect(), c = mid(e.touches);
+    pinch = { d: dist(e.touches), z: zoom, px: panX, py: panY, cx: c.x, cy: c.y,
+              ox: r.left + r.width / 2 - panX, oy: r.top + r.height / 2 - panY };
+    mode = "pinch";
+    return;
+  }
   startX = e.touches[0].clientX; startY = e.touches[0].clientY;
   startT = Date.now(); dragX = 0; mode = null;
+  panStart = { x: panX, y: panY };
 }, { passive: true });
+
 box.addEventListener("touchmove", e => {
-  if (mode === "ignore") return;
-  dragX = e.touches[0].clientX - startX;
-  const dy = e.touches[0].clientY - startY;
-  if (!mode && (Math.abs(dragX) > 8 || Math.abs(dy) > 8)) mode = Math.abs(dragX) > Math.abs(dy) ? "drag" : "ignore";
+  if (mode === "pinch" && e.touches.length === 2) {
+    const c = mid(e.touches);
+    zoom = Math.min(MAX_ZOOM, Math.max(0.7, pinch.z * dist(e.touches) / pinch.d));
+    panX = c.x - pinch.ox - zoom * (pinch.cx - pinch.ox - pinch.px) / pinch.z;
+    panY = c.y - pinch.oy - zoom * (pinch.cy - pinch.oy - pinch.py) / pinch.z;
+    clampPan();
+    applyZoom(false);
+    return;
+  }
+  if (mode === "ignore" || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+  if (zoom > 1) {                                   // zoomed in: move the image around
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mode = "pan";
+    panX = panStart.x + dx; panY = panStart.y + dy;
+    clampPan();
+    applyZoom(false);
+    return;
+  }
+  dragX = dx;                                       // not zoomed: drag between works
+  if (!mode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+    mode = Math.abs(dx) > Math.abs(dy) && visible.length > 1 ? "drag" : "ignore";
+  }
   if (mode === "drag") {
     track.style.transition = "none";
-    track.style.transform = `translateX(calc(-100% + ${dragX}px))`;
+    track.style.transform = `translateX(calc(-100% + ${dx}px))`;
   }
 }, { passive: true });
-function release() {
-  if (mode !== "drag") { mode = null; return; }
+
+function endTouch(e) {
+  if (e.touches.length > 0) { if (mode === "pinch") mode = "ignore"; return; } // wait for all fingers to lift
+  const was = mode;
   mode = null;
-  const fast = Math.abs(dragX) / Math.max(Date.now() - startT, 1) > 0.4;
-  if (Math.abs(dragX) > box.clientWidth * 0.2 || (fast && Math.abs(dragX) > 30)) {
-    go(dragX < 0 ? 1 : -1);
-  } else {
-    animating = true;            // snap back to the current work
-    settle(-100);
-    setTimeout(() => { animating = false; }, DUR);
+  if (was === "pinch") {
+    if (zoom < 1.05) { zoom = 1; panX = panY = 0; } else clampPan();
+    applyZoom(true);
+  } else if (was === "drag") {
+    const fast = Math.abs(dragX) / Math.max(Date.now() - startT, 1) > 0.4;
+    if (Math.abs(dragX) > box.clientWidth * 0.2 || (fast && Math.abs(dragX) > 30)) {
+      go(dragX < 0 ? 1 : -1);
+    } else {
+      animating = true;                             // snap back to the current work
+      settle(-100);
+      setTimeout(() => { animating = false; }, DUR);
+    }
+  } else if (was === null && e.type === "touchend" && e.target.closest("img")) {
+    const now = Date.now();                         // double-tap toggles zoom
+    if (now - lastTap < 300) {
+      if (zoom > 1) { zoom = 1; panX = panY = 0; applyZoom(true); }
+      else zoomAt(2.5, e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      lastTap = 0;
+    } else lastTap = now;
   }
 }
-box.addEventListener("touchend", release);
-box.addEventListener("touchcancel", release);
+box.addEventListener("touchend", endTouch);
+box.addEventListener("touchcancel", endTouch);
 
 // Page switching by hash: #work, #work/paintings, #bio, #contact
 function route() {
